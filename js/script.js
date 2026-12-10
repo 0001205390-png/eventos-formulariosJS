@@ -82,8 +82,15 @@ campo.addEventListener("input", function(event){
    ========================================================================== */
 
 // Escreva o código do Bloco 3 abaixo (você vai evoluí-lo no Bloco 4):
+const inscricao = document.querySelector("#form-inscricao")
+const nome = document.querySelector("#input-nome")
+const email = document.querySelector("#input-email")
+const mensagem = document.querySelector("#mensagem-formulario")
 
-
+inscricao.addEventListener('submit', function(event) {
+  event.preventDefault()
+  mensagem.textContent = `Inscrição confirmada para ${nome.value.trim()} (${email.value.trim()})!`
+})
 
 
 
@@ -102,3 +109,20 @@ campo.addEventListener("input", function(event){
      • Aplique a classe "msg-sucesso" (removendo "msg-erro") em #mensagem-formulario.
      • Limpe os campos do formulário automaticamente usando form.reset().
    ========================================================================== */
+inscricao.addEventListener('submit', function(event) {
+  event.preventDefault()
+  const emailValido = email.value.trim()
+
+  if (emailValido === "" || !emailValido.includes("@")){
+    mensagem.textContent = "Preencha nome e um e-mail válido!"
+    mensagem.classList.add("msg-erro")
+    mensagem.classList.remove("msg-sucesso")
+    return}
+  
+  mensagem.textContent = "Inscrição confirmada com sucesso!"
+  mensagem.classList.add ("msg-sucesso")
+  mensagem.classList.remove("msg-erro")
+
+  inscricao.reset()
+  }
+)
